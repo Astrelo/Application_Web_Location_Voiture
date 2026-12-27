@@ -19,7 +19,7 @@ class StatsController extends Controller
         // Revenus par mois (12 derniers mois)
         $revenueByMonth = Rental::whereIn('status', ['confirmed','completed'])
             ->where('payment_status', 'paid')
-            ->select(DB::raw("DATE_FORMAT(created_at, '%Y-%m') as month"), DB::raw('SUM(total_price) as total'))
+            ->select(DB::raw((DB::getDriverName() === 'sqlite' ? "strftime('%Y-%m', created_at)" : "DATE_FORMAT(created_at, '%Y-%m')") . ' as month'))
             ->groupBy('month')
             ->orderBy('month')
             ->limit(12)

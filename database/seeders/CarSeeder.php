@@ -10,9 +10,9 @@ class CarSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        Car::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
+Car::truncate();
+\Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
 
         $cars = [
             // FEATURED (carousel)
