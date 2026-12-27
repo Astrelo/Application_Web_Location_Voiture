@@ -10,6 +10,9 @@ USER 0
 COPY . /tmp/src
 COPY --from=assets /app/public/build /tmp/src/public/build
 RUN chown -R 1001:0 /tmp/src
+RUN chown -R 1001:0 /tmp/src
+RUN sed -i 's/.*clear_env.*=.*/clear_env = no/' /etc/php-fpm.d/www.conf
+USER 1001
 USER 1001
 EXPOSE 8080
 ENV DOCUMENTROOT=/public COMPOSER_ARGS="--no-dev"
